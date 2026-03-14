@@ -13,38 +13,28 @@ class Dsl<T extends BaseModel<T>> {
   final T Function(JsonMap jsonMao) jsonToModel;
   final T none;
 
-  Dsl({
-    required this.convert,
-    required this.titles,
-    required this.jsonToModel,
-    required this.none,
-  });
+  Dsl({required this.convert, required this.titles, required this.jsonToModel, required this.none});
 
   static final jsonEncode = const JsonEncoder.withIndent('  ').convert;
   static final jsonDecode = const JsonDecoder().convert;
-  static final csvEncode =
-      const ListToCsvConverter(delimitAllFields: true, eol: '\n').convert;
+  static final csvEncode = const ListToCsvConverter(delimitAllFields: true, eol: '\n').convert;
   static final csvDecode = const CsvToListConverter(eol: '\n').convert;
 
-  static JsonMap dynamicMapDecoder(DynamicMap map) =>
-      {for (final e in map.entries) e.key.toString(): e.value};
+  static JsonMap dynamicMapDecoder(DynamicMap map) => {for (final e in map.entries) e.key.toString(): e.value};
   static DynamicMap dynamicMapEncoder(JsonMap map) => map;
 
   static JsonMap objectMapDecoder(DynamicMap map) => dynamicMapDecoder(map);
   static DynamicMap objectMapEncoder(JsonMap map) => map;
 
-  static JsonMap firebaseMapDecoder(Map<Object?, Object?> map) =>
-      FirebaseTransformer.convertSnapshotMap(map);
+  static JsonMap firebaseMapDecoder(Map<Object?, Object?> map) => FirebaseTransformer.convertSnapshotMap(map);
   static JsonMap firebaseMapEncoder(JsonMap map) => map;
 
-  static List firebaseListDecoder<T>(List list) =>
-      FirebaseTransformer.convertList(list);
+  static List firebaseListDecoder<T>(List list) => FirebaseTransformer.convertList(list);
   static List firebaseListEncoder(List list) => list;
 
   static void fileToString(File file) => file.readAsStringSync();
 
-  static JsonMap stringToJsonMap(String jsonMapString) =>
-      jsonDecode(jsonMapString) as JsonMap;
+  static JsonMap stringToJsonMap(String jsonMapString) => jsonDecode(jsonMapString) as JsonMap;
 
   static List<CsvRow> stringToCsvRowList(String csvListString) {
     final csvRowList = csvDecode(csvListString);
